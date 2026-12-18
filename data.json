@@ -1,0 +1,32 @@
+{
+  "application": [
+    {
+      "id": 1,
+      "company": "Google",
+      "role": "SWE",
+      "status": "applied",
+      "appliedDate": "2026-06-01"
+    },
+    {
+      "id": 2,
+      "company": "Meta",
+      "role": "SWE",
+      "status": "applied",
+      "appliedDate": "2026-06-29"
+    },
+    {
+      "id": 3,
+      "company": "Nvidia",
+      "role": "SWE",
+      "status": "interview",
+      "date": "2026-12-18"
+    },
+    {
+      "id": 4,
+      "company": "Nvidia",
+      "role": "SWE",
+      "status": "interview",
+      "date": "2026-12-18"
+    }
+  ]
+}
