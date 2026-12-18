@@ -85,3 +85,52 @@ exports.createApplication = (req, res) => {
 
   sendSuccess(res, 201, newApplication);
 };
+
+exports.updateApplication = (req, res) => {
+  const id = Number(req.params.id);
+
+  const applications = readData();
+
+  const application = applications.find((app) => app.id === id);
+
+  if (!application) {
+    return sendError(res, 404, "Application Not Found");
+  }
+
+  const { role, company, status } = req.body;
+
+  if (company !== undefined) application.company = company;
+  if (role !== undefined) application.role = role;
+  if (status !== undefined) application.status = status;
+
+  writeData(applications);
+
+  sendSuccess(res, 200, application);
+};
+
+exports.deleteApplication = (req, res) => {
+  const id = Number(req.params.id);
+
+  const applications = readData();
+
+  const index = applications.findIndex((app) => app.id === id);
+
+  if (index === -1) {
+    return sendError(res, 404, "Application Not Found");
+  }
+
+  applications.splice(index, 1);
+
+  writeData(applications);
+
+  res.status(204).end();
+};
+
+exports.getStats = (request, response) => {
+  const stats = readData().reduce((counts, application) => {
+    counts[application.status] = (counts[application.status] || 0) + 1;
+    return counts;
+  }, {});
+
+  sendSuccess(response, 200, stats);
+};
